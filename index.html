@@ -1115,164 +1115,20 @@
   
 
     /* ============================================================
-       ACTUALIDAD: RACHAS Y PESTAÑAS MÓVILES
+       ACTUALIDAD: ÚLTIMA JORNADA Y PRÓXIMOS PARTIDOS (mismo formato)
        ============================================================ */
     .actualidad-mobile-tabs { display: none; }
-    .racha-panel { min-width: 0; }
-    .actualidad-left-stack > .results-panel,
-    .actualidad-left-stack > .racha-panel {
-      background: #fff;
-      border: 1px solid #e0e8f2;
-      border-radius: 13px;
-      box-shadow: 0 3px 12px rgba(26,54,93,.045);
-    }
-    .racha-toggle {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      width: 100%; padding: 16px; border: 1px solid var(--border-color);
-      border-radius: 12px; background: #fff; color: var(--secondary-color);
-      font: inherit; font-weight: 750; text-align: left; cursor: pointer;
-      box-shadow: 0 3px 12px rgba(26,54,93,.045); transition: background .18s ease;
-    }
-    .racha-toggle:hover { background: #f5f9ff; }
-    .racha-round-label { display: inline-block; margin-left: 7px; padding: 2px 7px; border-radius: 999px; background: #eaf2fc; color: #245a9a; font-size: .78em; font-weight: 800; vertical-align: middle; }
-    .racha-toggle .racha-chevron { transition: transform .18s ease; }
-    .racha-panel.open .racha-chevron { transform: rotate(180deg); }
-    .racha-content { display: none; margin-top: 10px; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: #fff; }
-    .racha-panel.open .racha-content:not([hidden]) { display: block; }
-    .racha-list { display: grid; gap: 7px; }
-    .racha-team { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 9px; align-items: center; padding-bottom: 7px; border-bottom: 1px solid var(--border-color); }
-    .racha-team:last-child { padding-bottom: 0; border-bottom: 0; }
-    .racha-team-name { font-size: .78rem; font-weight: 700; overflow-wrap: anywhere; }
-    .racha-results { display: flex; gap: 4px; align-items: center; }
-    .racha-result { display: inline-flex; width: 23px; height: 23px; align-items: center; justify-content: center; border-radius: 6px; font-size: .68rem; font-weight: 800; flex: 0 0 auto; }
-    .racha-result.v { color: #166534; background: #dcfce7; }
-    .racha-result.e { color: #92400e; background: #fef3c7; }
-    .racha-result.d { color: #991b1b; background: #fee2e2; }
-    .racha-result.pending { color: #64748b; background: #e2e8f0; border: 1px solid #cbd5e1; }
-    .racha-points { color: #64748b; font-size: .7rem; font-weight: 700; white-space: nowrap; }
-    .racha-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; color: #64748b; font-size: .75rem; }
-    .racha-legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .racha-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-    .racha-empty { color: #718096; text-align: center; padding: 12px 4px; font-size: .9rem; }
-
-    /* Diseño de escritorio: resultados y rachas comparten la columna izquierda */
-    @media (min-width: 769px) {
-      .proximas-jornadas-grid {
-        align-items: stretch;
-      }
-      .actualidad-left-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        min-width: 0;
-        min-height: 0;
-        height: 100%;
-      }
-      .actualidad-left-stack > .results-panel,
-      .actualidad-left-stack > .racha-panel {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        min-height: 0;
-        overflow: hidden;
-        padding: 0;
-        transition: flex-grow .22s ease, flex-basis .22s ease;
-      }
-      .actualidad-left-stack > .results-panel.is-expanded,
-      .actualidad-left-stack > .racha-panel.open {
-        flex: 1 1 0;
-      }
-      .actualidad-left-stack > .results-panel:not(.is-expanded),
-      .actualidad-left-stack > .racha-panel:not(.open) {
-        flex: 0 0 auto;
-      }
-      .results-toggle {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        padding: 15px 42px 15px 16px;
-        border: 0;
-        border-radius: 12px;
-        background: #fff;
-        color: var(--secondary-color);
-        font: inherit;
-        text-align: center;
-        cursor: pointer;
-      }
-      .results-toggle:hover { background: #f5f9ff; }
-      .results-toggle .next-round-header { margin: 0; }
-      .results-toggle .next-round-title { font-weight: 750; }
-      .results-toggle .next-round-description { margin-top: 4px; }
-      .results-toggle .results-chevron {
-        position: absolute;
-        right: 16px;
-        top: 50%;
-        transform: translateY(-50%);
-        transition: transform .18s ease;
-      }
-      .results-panel.is-expanded .results-chevron { transform: translateY(-50%) rotate(180deg); }
-      .results-content {
-        display: none;
-        min-height: 0;
-        overflow: auto;
-        padding: 0 18px 12px;
-      }
-      .results-panel.is-expanded .results-content { display: block; }
-      .results-panel:not(.is-expanded) .next-round-description { display: none; }
-      .actualidad-left-stack .racha-toggle {
-        flex: 0 0 auto;
-        border: 0;
-        box-shadow: none;
-      }
-      .actualidad-left-stack .racha-content {
-        min-height: 0;
-        overflow: auto;
-        margin: 0 12px 12px;
-      }
-      .proximas-jornadas-grid > .upcoming-panel {
-        height: 100%;
-        box-sizing: border-box;
-      }
-    }
+    .proximas-jornadas-grid { align-items: stretch; }
+    .proximas-jornadas-grid > .round-panel { display: flex; flex-direction: column; }
+    .proximas-jornadas-grid > .round-panel .next-round-title { font-size: 1.25rem; }
 
     @media (max-width: 768px) {
-      .actualidad-left-stack { display: contents; }
-      .results-toggle {
-        display: block;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        cursor: default;
-        text-align: center;
-      }
-      .results-toggle .results-chevron { display: none; }
-      .results-content { display: block !important; padding: 0; overflow: visible; }
-      .actualidad-mobile-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; padding: 4px; margin: 0 0 14px; background: #edf2f7; border-radius: 10px; }
-      .actualidad-tab { min-width: 0; padding: 10px 3px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #4a5568; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+      .actualidad-mobile-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 0 0 14px; background: #edf2f7; border-radius: 10px; }
+      .actualidad-tab { min-width: 0; padding: 10px 3px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #4a5568; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
       .actualidad-tab.active { background: #fff; color: var(--secondary-color); border-color: #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,.06); }
-      #proxima-jornada-contenido .proximas-jornadas-grid { grid-template-columns: minmax(0,1fr); }
-      #proxima-jornada-contenido[data-mobile-view="resultados"] .upcoming-panel,
-      #proxima-jornada-contenido[data-mobile-view="resultados"] .racha-panel { display: none; }
-      #proxima-jornada-contenido[data-mobile-view="proximos"] .results-panel,
-      #proxima-jornada-contenido[data-mobile-view="proximos"] .racha-panel { display: none; }
-      #proxima-jornada-contenido[data-mobile-view="rachas"] .results-panel,
-      #proxima-jornada-contenido[data-mobile-view="rachas"] .upcoming-panel { display: none; }
-      #proxima-jornada-contenido .racha-panel { grid-column: 1 / -1; }
-      #proxima-jornada-contenido[data-mobile-view="rachas"] .racha-toggle { display: none; }
-      #proxima-jornada-contenido[data-mobile-view="rachas"] .racha-content { display: block; margin-top: 0; }
-      .racha-toggle { padding: 14px 12px; }
-      .racha-content { padding: 13px 11px; }
-      .racha-team { grid-template-columns: minmax(0,1fr); gap: 7px; }
-      .racha-results { gap: 6px; }
-      .racha-result { width: 30px; height: 30px; }
-    }
-    @media (min-width: 769px) {
-      .actualidad-mobile-tabs { display: none !important; }
+      #proxima-jornada-contenido .proximas-jornadas-grid { grid-template-columns: minmax(0, 1fr); }
+      #proxima-jornada-contenido[data-mobile-view="resultados"] .upcoming-panel { display: none; }
+      #proxima-jornada-contenido[data-mobile-view="proximos"] .results-panel { display: none; }
     }
 
   
@@ -1530,10 +1386,14 @@
 
         <section>
           <h2>Estado de la liga</h2>
+
+          <p class="subtitulo">
+            Resultados de la última jornada y horarios de la siguiente
+          </p>
+
           <div class="actualidad-mobile-tabs" role="tablist" aria-label="Secciones de actualidad">
             <button type="button" class="actualidad-tab active" data-actualidad="resultados" role="tab" aria-selected="true">✅ Resultados</button>
             <button type="button" class="actualidad-tab" data-actualidad="proximos" role="tab" aria-selected="false">📅 Próximos</button>
-            <button type="button" class="actualidad-tab" data-actualidad="rachas" role="tab" aria-selected="false">🔥 Rachas</button>
           </div>
           <div
             id="proxima-jornada-contenido"
@@ -2390,12 +2250,6 @@ grid.className =
 
 contenedor.appendChild(grid);
 
-// En ordenador, resultados y rachas comparten una columna izquierda.
-// En móvil, CSS aplana este contenedor para conservar las tres pestañas.
-const columnaIzquierda = document.createElement('div');
-columnaIzquierda.className = 'actualidad-left-stack';
-grid.appendChild(columnaIzquierda);
-
   
   const jornadas =
     agruparJornadas(partidos);
@@ -2507,32 +2361,36 @@ grid.appendChild(columnaIzquierda);
 
     bloqueUltima.className = 'round-panel results-panel';
 
-    bloqueUltima.classList.add('is-expanded');
+    // Mismo formato que "Próximos partidos": título y jornada debajo.
     bloqueUltima.innerHTML = `
-      <button type="button" class="results-toggle" aria-expanded="true">
-        <span class="next-round-header">
-          <span class="next-round-title">✅ Última jornada</span>
-          <span class="next-round-description">${escaparHTML(ultimaJornada)}</span>
-        </span>
-        <span class="results-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="results-content"></div>
+
+      <div class="next-round-header">
+
+        <div class="next-round-title">
+          ✅ Última jornada
+        </div>
+
+        <div class="next-round-description">
+          ${escaparHTML(ultimaJornada)}
+        </div>
+
+      </div>
+
     `;
 
-    columnaIzquierda.appendChild(bloqueUltima);
+    grid.appendChild(
+      bloqueUltima
+    );
 
-    const contenidoResultados = bloqueUltima.querySelector('.results-content');
-    const partidosUltima = crearListaPartidos(jornadas[ultimaJornada]);
-    contenidoResultados.appendChild(partidosUltima);
+    const partidosUltima =
+      crearListaPartidos(
+        jornadas[ultimaJornada],
+        true
+      );
 
-    bloqueUltima.querySelector('.results-toggle').addEventListener('click', () => {
-      // Siempre queda abierto uno de los dos paneles de la izquierda.
-      bloqueUltima.classList.add('is-expanded');
-      bloqueUltima.querySelector('.results-toggle').setAttribute('aria-expanded', 'true');
-      panelRacha.classList.remove('open');
-      botonRacha.setAttribute('aria-expanded', 'false');
-      contenidoRacha.hidden = true;
-    });
+    bloqueUltima.appendChild(
+      partidosUltima
+    );
 
   }
 
@@ -2582,37 +2440,7 @@ grid.appendChild(columnaIzquierda);
   }
 
 
-  // Racha de los equipos: se calcula con los resultados ya cargados.
-  const panelRacha = document.createElement('div');
-  panelRacha.className = 'racha-panel';
-  const numeroJornadaRacha = extraerNumero(ultimaJornada || siguienteJornada || '');
-  const etiquetaJornadaRacha = numeroJornadaRacha !== null ? `J${numeroJornadaRacha}` : '';
-  panelRacha.innerHTML = `
-    <button type="button" class="racha-toggle" aria-expanded="false">
-      <span>🔥 Racha de partidos${etiquetaJornadaRacha ? ` <span class="racha-round-label">${etiquetaJornadaRacha}</span>` : ''}</span>
-      <span class="racha-chevron" aria-hidden="true">⌄</span>
-    </button>
-    <div class="racha-content" hidden></div>
-  `;
-  const botonRacha = panelRacha.querySelector('.racha-toggle');
-  const contenidoRacha = panelRacha.querySelector('.racha-content');
-  botonRacha.addEventListener('click', () => {
-    panelRacha.classList.add('open');
-    botonRacha.setAttribute('aria-expanded', 'true');
-    contenidoRacha.hidden = false;
-    if (!contenidoRacha.dataset.renderizado) {
-      contenidoRacha.innerHTML = renderizarRachas(partidos);
-      contenidoRacha.dataset.renderizado = 'true';
-    }
-    const panelResultados = columnaIzquierda.querySelector('.results-panel');
-    if (panelResultados) {
-      panelResultados.classList.remove('is-expanded');
-      panelResultados.querySelector('.results-toggle')?.setAttribute('aria-expanded', 'false');
-    }
-  });
-  columnaIzquierda.appendChild(panelRacha);
-
-  // En móvil, las tres secciones se seleccionan mediante pestañas.
+  // En móvil, las dos secciones se seleccionan mediante pestañas.
   configurarPestanasActualidad();
 
   // ==========================================================
@@ -2650,7 +2478,7 @@ grid.appendChild(columnaIzquierda);
 
 
 // ============================================================
-// PESTAÑAS MÓVILES DE ACTUALIDAD Y RACHA DE EQUIPOS
+// PESTAÑAS MÓVILES DE ACTUALIDAD
 // ============================================================
 function configurarPestanasActualidad() {
   const contenedor = document.getElementById('proxima-jornada-contenido');
@@ -2665,86 +2493,8 @@ function configurarPestanasActualidad() {
         otro.classList.toggle('active', activo);
         otro.setAttribute('aria-selected', String(activo));
       });
-      if (vista === 'rachas') {
-        const panel = contenedor.querySelector('.racha-panel');
-        const contenido = panel?.querySelector('.racha-content');
-        if (panel && contenido) {
-          panel.classList.add('open');
-          contenido.hidden = false;
-          panel.querySelector('.racha-toggle')?.setAttribute('aria-expanded', 'true');
-          if (!contenido.dataset.renderizado) {
-            contenido.innerHTML = renderizarRachas(partidosGlobal);
-            contenido.dataset.renderizado = 'true';
-          }
-        }
-      }
     });
   });
-}
-
-function renderizarRachas(partidos) {
-  const porEquipo = new Map();
-  // Registrar todos los equipos, incluso si todavía no han disputado un partido.
-  (partidos || []).forEach(partido => {
-    const local = obtenerTexto(partido['Equipo Local']);
-    const visitante = obtenerTexto(partido['Equipo Visitante']);
-    if (local && !porEquipo.has(local)) porEquipo.set(local, []);
-    if (visitante && !porEquipo.has(visitante)) porEquipo.set(visitante, []);
-  });
-
-  (partidos || []).forEach((partido, indice) => {
-    const local = obtenerTexto(partido['Equipo Local']);
-    const visitante = obtenerTexto(partido['Equipo Visitante']);
-    const gl = convertirGoles(partido['Goles Local']);
-    const gv = convertirGoles(partido['Goles Visitante']);
-    const estado = obtenerTexto(partido['Estado']).toLocaleLowerCase('es');
-    // Los aplazados y los encuentros sin resultado no cuentan como jugados.
-    if (!local || !visitante || estado === 'aplazado' || gl === null || gv === null) return;
-    const jornadaTexto = obtenerTexto(partido['Jornada']);
-    const jornadaNum = extraerNumero(jornadaTexto);
-    const agregar = (equipo, resultado) => {
-      porEquipo.get(equipo).push({ resultado, jornadaNum: jornadaNum === null ? -1 : jornadaNum, indice });
-    };
-    agregar(local, gl > gv ? 'V' : gl === gv ? 'E' : 'D');
-    agregar(visitante, gv > gl ? 'V' : gv === gl ? 'E' : 'D');
-  });
-
-  // Respetar el orden real de la clasificación visible, no ordenar por los puntos de la racha.
-  const normalizarNombreEquipo = nombre => String(nombre || '')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase('es');
-  const ordenClasificacion = new Map();
-  document.querySelectorAll('#body-clasificacion tr').forEach((fila, indice) => {
-    const celdaNombre = fila.querySelector('td.team-name') || fila.cells?.[1];
-    const nombre = celdaNombre?.textContent?.trim();
-    if (nombre) ordenClasificacion.set(normalizarNombreEquipo(nombre), indice);
-  });
-
-  const lista = [...porEquipo.entries()].map(([nombre, partidosEquipo]) => {
-    partidosEquipo.sort((a,b) => a.jornadaNum - b.jornadaNum || a.indice - b.indice);
-    const ultimos = partidosEquipo.slice(-5);
-    const puntos = ultimos.reduce((total, p) => total + (p.resultado === 'V' ? 3 : p.resultado === 'E' ? 1 : 0), 0);
-    return { nombre, ultimos, puntos, jugados: ultimos.length, victorias: ultimos.filter(p => p.resultado === 'V').length };
-  }).sort((a,b) => {
-    const posA = ordenClasificacion.get(normalizarNombreEquipo(a.nombre));
-    const posB = ordenClasificacion.get(normalizarNombreEquipo(b.nombre));
-    if (posA !== undefined && posB !== undefined) return posA - posB;
-    if (posA !== undefined) return -1;
-    if (posB !== undefined) return 1;
-    return a.nombre.localeCompare(b.nombre, 'es');
-  });
-
-  if (!lista.length) return '<p class="racha-empty">Todavía no hay equipos para mostrar las rachas.</p>';
-  const filas = lista.map(equipo => {
-    const huecos = Math.max(0, 5 - equipo.ultimos.length);
-    const casillas = Array.from({length: huecos}, () => '<span class="racha-result pending" title="Partido pendiente o todavía no disputado" aria-label="Partido pendiente">–</span>').join('');
-    const resultados = equipo.ultimos.map(p => `<span class="racha-result ${p.resultado.toLocaleLowerCase('es')}" title="${p.resultado === 'V' ? 'Victoria' : p.resultado === 'E' ? 'Empate' : 'Derrota'}">${p.resultado}</span>`).join('');
-    return `
-    <div class="racha-team">
-      <div class="racha-team-name">${escaparHTML(equipo.nombre)}</div>
-      <div class="racha-results" aria-label="Últimos ${equipo.jugados} partidos">${casillas}${resultados}<span class="racha-points">${equipo.puntos} pts</span></div>
-    </div>`;
-  }).join('');
-  return `<div class="racha-list">${filas}</div><div class="racha-legend"><span><i style="background:#dcfce7"></i>Victoria</span><span><i style="background:#fef3c7"></i>Empate</span><span><i style="background:#fee2e2"></i>Derrota</span><span><i style="background:#e2e8f0"></i>Pendiente</span></div><p class="match-hint">Se muestran los últimos cinco partidos disputados de cada equipo; los aplazados y pendientes no cuentan.</p>`;
 }
 
 // ============================================================
