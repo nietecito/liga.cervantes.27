@@ -1303,10 +1303,11 @@
     .vista-btn:hover { background: #f3f8ff; }
     .vista-btn.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
 
-    .selector-jornadas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 22px; max-width: 540px; } /* 9 por fila en ordenador: J1-J9 y J10-J18 */
+    /* Rejilla de casillas iguales: 9 por fila en ordenador (J1-J9 / J10-J18) */
+    .selector-jornadas { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin: 0 auto 22px; max-width: 540px; }
     .selector-jornadas[hidden] { display: none; }
     .chip-jornada {
-      min-width: 52px; min-height: 44px; padding: 0 10px; border-radius: 10px;
+      width: 100%; min-width: 0; min-height: 44px; padding: 0; border-radius: 10px;
       border: 1.5px solid #cdd9e7; background: #fff; color: var(--primary-color);
       font: inherit; font-size: .95rem; font-weight: 800; cursor: pointer; font-variant-numeric: tabular-nums;
       transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
@@ -1321,9 +1322,10 @@
     .jornadas-grid.modo-agrupado { grid-template-columns: minmax(0, 620px); justify-content: center; }
     .jornada-card[hidden] { display: none; }
 
-    @media (max-width: 480px) {
-      .chip-jornada { min-width: 46px; font-size: .88rem; }
-      .selector-jornadas { gap: 6px; }
+    /* Móvil: 6 casillas iguales por fila (3 filas para 18 jornadas) */
+    @media (max-width: 600px) {
+      .selector-jornadas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 100%; }
+      .chip-jornada { min-height: 42px; font-size: .88rem; border-radius: 9px; }
     }
   </style>
 </head>
