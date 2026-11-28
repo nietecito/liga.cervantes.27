@@ -1288,6 +1288,43 @@
       .tab-home { padding-inline: 10px; }
       .tab-home .tab-home-label { display: none; }
     }
+    /* ============================================================
+       JORNADAS: selector de vista y botones J1, J2...
+       ============================================================ */
+    .vista-jornadas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: -6px 0 18px; }
+    .vista-jornadas-label { font-size: .85rem; color: #718096; margin-right: 2px; }
+    .vista-btn {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 14px;
+      border: 1px solid var(--border-color); border-radius: 999px; background: #fff;
+      color: var(--text-color); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .vista-btn svg { width: 16px; height: 16px; }
+    .vista-btn:hover { background: #f3f8ff; }
+    .vista-btn.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+
+    .selector-jornadas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 22px; max-width: 540px; } /* 9 por fila en ordenador: J1-J9 y J10-J18 */
+    .selector-jornadas[hidden] { display: none; }
+    .chip-jornada {
+      min-width: 52px; min-height: 44px; padding: 0 10px; border-radius: 10px;
+      border: 1.5px solid #cdd9e7; background: #fff; color: var(--primary-color);
+      font: inherit; font-size: .95rem; font-weight: 800; cursor: pointer; font-variant-numeric: tabular-nums;
+      transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+    }
+    .chip-jornada:hover { transform: translateY(-2px); border-color: var(--secondary-color); }
+    .chip-jornada.terminada { background: #eaf2fc; }
+    .chip-jornada.en-juego { background: var(--pending-bg); border-color: var(--pending-border); }
+    .chip-jornada.pendiente { color: #8a97a8; border-style: dashed; }
+    .chip-jornada.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; box-shadow: 0 4px 12px rgba(24,54,91,.25); border-style: solid; }
+    .chip-jornada:focus-visible, .vista-btn:focus-visible { outline: 3px solid rgba(49,130,206,.55); outline-offset: 2px; }
+
+    .jornadas-grid.modo-agrupado { grid-template-columns: minmax(0, 620px); justify-content: center; }
+    .jornada-card[hidden] { display: none; }
+
+    @media (max-width: 480px) {
+      .chip-jornada { min-width: 46px; font-size: .88rem; }
+      .selector-jornadas { gap: 6px; }
+    }
   </style>
 </head>
 
@@ -1453,6 +1490,21 @@
           <p class="subtitulo">
             Resultado, horario y lugar de cada partido
           </p>
+
+          <!-- Forma de ver las jornadas: todas en lista o una a una -->
+          <div class="vista-jornadas" role="group" aria-label="Forma de ver las jornadas">
+            <span class="vista-jornadas-label">Ver:</span>
+            <button type="button" class="vista-btn active" data-vista="lista" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>
+              Lista
+            </button>
+            <button type="button" class="vista-btn" data-vista="agrupado" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+              Por jornada
+            </button>
+          </div>
+
+          <div id="selector-jornadas" class="selector-jornadas" role="tablist" aria-label="Elegir jornada" hidden></div>
 
           <div
             id="contenedor-jornadas"
@@ -2200,6 +2252,9 @@
           divJornada.className =
             'jornada-card';
 
+          divJornada.dataset.jornada =
+            jornadaKey;
+
 
           const titulo =
             document.createElement('h3');
@@ -2312,8 +2367,120 @@ const li =
         }
       );
 
+
+      configurarVistaJornadas(
+        jornadas,
+        jornadasOrdenadas
+      );
+
     }
 
+
+    // ============================================================
+    // VISTA DE JORNADAS: LISTA O POR JORNADA (J1, J2...)
+    // ============================================================
+
+    let vistaJornadas = 'lista';
+    let jornadaElegida = null;
+
+    try {
+      const guardada = localStorage.getItem('vistaJornadas');
+      if (guardada === 'lista' || guardada === 'agrupado') vistaJornadas = guardada;
+    } catch (e) { /* sin almacenamiento: se usa la lista */ }
+
+    function partidoJugado(p) {
+      const aplazado = obtenerTexto(p['Estado']).toLowerCase() === 'aplazado';
+      return !aplazado &&
+        convertirGoles(p['Goles Local']) !== null &&
+        convertirGoles(p['Goles Visitante']) !== null;
+    }
+
+    function partidoCerrado(p) {
+      return obtenerTexto(p['Estado']).toLowerCase() === 'aplazado' || partidoJugado(p);
+    }
+
+    // Jornada que se marca al entrar: la última con algún resultado.
+    // Si la siguiente ya tiene un partido jugado, pasa a ser esa.
+    function jornadaPorDefecto(jornadas, orden) {
+      let elegida = null;
+      orden.forEach(j => {
+        if (jornadas[j].some(partidoJugado)) elegida = j;
+      });
+      return elegida || orden[0] || null;
+    }
+
+    function configurarVistaJornadas(jornadas, orden) {
+
+      const selector = document.getElementById('selector-jornadas');
+      if (!selector) return;
+
+      if (!jornadaElegida || !jornadas[jornadaElegida]) {
+        jornadaElegida = jornadaPorDefecto(jornadas, orden);
+      }
+
+      selector.innerHTML = '';
+
+      orden.forEach(j => {
+        const n = extraerNumero(j);
+        const lista = jornadas[j];
+        const estado = lista.every(partidoCerrado)
+          ? 'terminada'
+          : lista.some(partidoJugado) ? 'en-juego' : 'pendiente';
+
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'chip-jornada ' + estado;
+        boton.dataset.jornada = j;
+        boton.setAttribute('role', 'tab');
+        boton.title = j;
+        boton.textContent = n !== null ? 'J' + n : j;
+        boton.addEventListener('click', () => {
+          jornadaElegida = j;
+          aplicarVistaJornadas();
+        });
+        selector.appendChild(boton);
+      });
+
+      document.querySelectorAll('.vista-btn').forEach(boton => {
+        if (boton.dataset.configurado) return;
+        boton.dataset.configurado = 'true';
+        boton.addEventListener('click', () => {
+          vistaJornadas = boton.dataset.vista;
+          try { localStorage.setItem('vistaJornadas', vistaJornadas); } catch (e) {}
+          aplicarVistaJornadas();
+        });
+      });
+
+      aplicarVistaJornadas();
+
+    }
+
+    function aplicarVistaJornadas() {
+
+      const agrupado = vistaJornadas === 'agrupado';
+      const selector = document.getElementById('selector-jornadas');
+      const contenedor = document.getElementById('contenedor-jornadas');
+
+      document.querySelectorAll('.vista-btn').forEach(boton => {
+        const activo = boton.dataset.vista === vistaJornadas;
+        boton.classList.toggle('active', activo);
+        boton.setAttribute('aria-pressed', String(activo));
+      });
+
+      selector.hidden = !agrupado;
+      contenedor.classList.toggle('modo-agrupado', agrupado);
+
+      selector.querySelectorAll('.chip-jornada').forEach(chip => {
+        const activo = chip.dataset.jornada === jornadaElegida;
+        chip.classList.toggle('active', activo);
+        chip.setAttribute('aria-selected', String(activo));
+      });
+
+      contenedor.querySelectorAll('.jornada-card').forEach(card => {
+        card.hidden = agrupado && card.dataset.jornada !== jornadaElegida;
+      });
+
+    }
 
     // ============================================================
     // PRÓXIMA JORNADA
